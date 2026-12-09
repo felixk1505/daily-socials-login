@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily Socials – Anmeldung</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  a { display: inline-block; margin-top: 16px; padding: 10px 22px; border-radius: 10px;
+      background: #0095f6; color: #fff; text-decoration: none; font-weight: 600; }
+  p { color: gray; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 style="font-size:22px">Zurück zu Daily Socials …</h1>
+  <p id="info">Du wirst automatisch zur App weitergeleitet.</p>
+  <a id="open" href="dailysocials://instagram">App öffnen</a>
+</main>
+<script>
+  // Nimmt den Login-Code von Instagram entgegen und reicht ihn an die App weiter.
+  // Auf dieser Seite wird nichts gespeichert oder an Dritte gesendet.
+  var query = window.location.search.replace(/^\?/, "");
+  var target = "dailysocials://instagram" + (query ? "?" + query : "");
+  document.getElementById("open").href = target;
+  if (!query) document.getElementById("info").textContent = "Diese Seite wird nur beim Instagram-Login der App benutzt.";
+  else window.location.replace(target);
+</script>
+</body>
+</html>
